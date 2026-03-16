@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banninktherapie — Relatietherapie & Individuele Therapie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #1e1e1a;
+  --ink-soft: #5a5a52;
+  --cream:    #f7f3ee;
+  --parchment:#ede8e0;
+  --sage:     #4e6e45;
+  --sage-mid: #6b8f61;
+  --sage-pale:#d6e5d0;
+  --gold:     #b8965a;
+  --white:    #fdfcf9;
+  --border:   #ddd8cf;
+  --radius:   14px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);font-weight:300;line-height:1.6;overflow-x:hidden;}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.3;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 clamp(1.5rem,5vw,4rem);height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,252,249,0.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(221,216,207,0.6);transition:box-shadow var(--transition);}
+nav.scrolled{box-shadow:0 4px 32px rgba(30,30,26,0.07)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:500;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none;}
+.nav-links a{font-size:0.82rem;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;transition:color var(--transition);position:relative;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--sage);transition:width var(--transition);}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--sage)!important;color:white!important;padding:0.6rem 1.4rem!important;border-radius:50px!important;transition:background var(--transition),transform var(--transition)!important;}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--ink)!important;transform:translateY(-1px)!important}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:6px;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:var(--transition);}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:68px;animation:fadeUp 0.5s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.8rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;text-decoration:none;cursor:pointer;border:none;transition:all var(--transition);}
+.btn-sage{background:var(--sage);color:white}
+.btn-sage:hover{background:var(--ink);transform:translateY(-2px);box-shadow:0 8px 24px rgba(78,110,69,0.3)}
+.btn-outline{background:transparent;color:var(--sage);border:1.5px solid var(--sage)}
+.btn-outline:hover{background:var(--sage);color:white;transform:translateY(-2px)}
+.btn-white{background:white;color:var(--sage);font-weight:500}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px)}
+.btn-ghost{background:none;border:none;color:var(--sage);font-size:0.85rem;font-weight:400;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;}
+
+/* LABELS & HEADINGS */
+.section-label{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;display:block;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:400;line-height:1.2;color:var(--ink);}
+.section-title em{font-style:italic;color:var(--sage)}
+
+/* ── HOME HERO ── */
+.hero{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+.hero-left{padding:clamp(3rem,8vw,7rem) clamp(2rem,6vw,5rem);display:flex;flex-direction:column;gap:1.8rem;}
+.hero-eyebrow{display:flex;align-items:center;gap:0.8rem;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero-heading{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:400;line-height:1.1;}
+.hero-heading em{font-style:italic;color:var(--sage)}
+.hero-sub{font-size:0.95rem;color:var(--ink-soft);max-width:420px;line-height:1.75}
+.hero-actions{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.hero-right{position:relative;height:calc(100vh - 68px);overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:brightness(0.93) saturate(0.88);transition:transform 8s ease;}
+.hero-right:hover img{transform:scale(1.03)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--white) 0%,transparent 18%);}
+.hero-badge{position:absolute;bottom:2.5rem;left:-0.5rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.4rem;display:flex;align-items:center;gap:0.8rem;box-shadow:0 8px 32px rgba(30,30,26,0.1);}
+.hero-badge-icon{width:38px;height:38px;border-radius:50%;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.hero-badge-text{font-size:0.76rem;line-height:1.5;color:var(--ink-soft)}
+.hero-badge-text strong{display:block;color:var(--ink);font-weight:500;font-size:0.8rem;}
+
+/* HOME AANBOD */
+.home-aanbod{padding:clamp(4rem,8vw,8rem) clamp(1.5rem,5vw,4rem);max-width:1200px;margin:0 auto;}
+.home-aanbod-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition);}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(30,30,26,0.1);}
+.service-card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform var(--transition);}
+.service-card:hover .service-card-img{transform:scale(1.04)}
+.service-card-body{padding:1.4rem 1.5rem 1.6rem}
+.service-card-body h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:500;margin-bottom:0.6rem;}
+.service-card-body p{font-size:0.84rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1rem}
+.service-card-link{font-size:0.8rem;color:var(--sage);display:inline-flex;align-items:center;gap:0.3rem;text-decoration:none;}
+.service-card-link:hover{gap:0.6rem}
+
+/* SPLIT */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:520px;}
+.split-img{overflow:hidden;}
+.split-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease;}
+.split-img:hover img{transform:scale(1.04)}
+.split-content{padding:clamp(3rem,7vw,6rem) clamp(2rem,6vw,5rem);display:flex;flex-direction:column;justify-content:center;gap:1.5rem;background:var(--cream);}
+.split-content p{font-size:0.9rem;color:var(--ink-soft);line-height:1.85}
+
+/* FAQ */
+.faq-wrap{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);max-width:800px;margin:0 auto;}
+.faq-header{text-align:center;margin-bottom:2.5rem}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:400;color:var(--ink);text-align:left;gap:1rem;}
+.faq-icon{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--sage);flex-shrink:0;transition:all var(--transition);}
+.faq-btn.open .faq-icon{background:var(--sage);color:white;border-color:var(--sage);}
+.faq-answer{font-size:0.88rem;color:var(--ink-soft);line-height:1.75;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;}
+.faq-answer.open{max-height:300px;padding-bottom:1.3rem}
+
+/* TESTIMONIALS */
+.testimonials-wrap{background:var(--cream);padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);}
+.testimonials-inner{max-width:1000px;margin:0 auto}
+.testimonials-header{text-align:center;margin-bottom:3rem}
+.testimonials-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.testimonial-card{background:var(--white);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);position:relative;}
+.testimonial-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:4rem;line-height:1;color:var(--sage-pale);position:absolute;top:1rem;left:1.5rem;}
+.testimonial-card p{font-size:0.9rem;line-height:1.75;color:var(--ink-soft);padding-top:1.5rem;font-style:italic;margin-bottom:1.2rem;}
+.testimonial-card cite{font-style:normal;font-size:0.8rem;font-weight:500;color:var(--ink);letter-spacing:0.03em;}
+
+/* CTA BAND */
+.cta-band{background:var(--sage);padding:clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;}
+.cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:400;color:white;max-width:520px;line-height:1.3;}
+.cta-band h2 em{font-style:italic;opacity:0.85}
+
+/* PAGE HERO */
+.page-hero{background:var(--cream);padding:clamp(3rem,7vw,6rem) clamp(1.5rem,5vw,4rem) clamp(2rem,4vw,3rem);}
+.page-hero-inner{max-width:700px}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:400;margin-top:0.6rem;line-height:1.15;}
+.page-hero p{font-size:0.95rem;color:var(--ink-soft);margin-top:1rem;max-width:560px;line-height:1.75}
+
+/* AANBOD LIST */
+.aanbod-list{max-width:960px;margin:0 auto;padding:clamp(3rem,7vw,6rem) clamp(1.5rem,5vw,4rem)}
+.aanbod-item{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:3rem 0;border-bottom:1px solid var(--border);}
+.aanbod-item:first-child{padding-top:0}
+.aanbod-item:last-child{border-bottom:none}
+.aanbod-item.reverse .aanbod-img{order:2}
+.aanbod-item.reverse .aanbod-text{order:1}
+.aanbod-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;}
+.aanbod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease;}
+.aanbod-img:hover img{transform:scale(1.05)}
+.aanbod-text{display:flex;flex-direction:column;gap:1.2rem}
+.aanbod-text h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:500;line-height:1.2;}
+.aanbod-text p{font-size:0.9rem;color:var(--ink-soft);line-height:1.8}
+
+/* OVER MIJ */
+.over-mij-layout{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px);}
+.over-mij-image{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;}
+.over-mij-image img{width:100%;height:100%;object-fit:cover;display:block;}
+.over-mij-text{padding:clamp(3rem,7vw,6rem) clamp(2rem,6vw,5rem);background:var(--white);display:flex;flex-direction:column;gap:1.5rem;}
+.over-mij-text h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;margin-top:0.6rem;}
+.over-mij-text p{font-size:0.9rem;color:var(--ink-soft);line-height:1.85}
+.credential-pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem}
+.pill{background:var(--sage-pale);color:var(--sage);font-size:0.75rem;font-weight:500;letter-spacing:0.04em;padding:0.35rem 0.9rem;border-radius:50px;}
+
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;}
+.contact-info-col{background:var(--cream);padding:clamp(3rem,7vw,6rem) clamp(2rem,6vw,5rem);}
+.contact-info-col h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;margin-top:0.6rem;margin-bottom:2rem;}
+.contact-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;}
+.contact-detail-icon{width:38px;height:38px;border-radius:50%;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.contact-detail-text strong{display:block;font-size:0.82rem;font-weight:500;margin-bottom:0.15rem}
+.contact-detail-text span{font-size:0.88rem;color:var(--ink-soft)}
+.divider{height:1px;background:var(--border);margin:1.8rem 0}
+.contact-note{font-size:0.85rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1rem}
+.contact-kvk{font-size:0.72rem;color:var(--ink-soft);opacity:0.65;line-height:1.7}
+.contact-form-col{padding:clamp(3rem,7vw,6rem) clamp(2rem,6vw,5rem);background:var(--white);}
+.contact-form-col h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;margin-bottom:2rem;margin-top:0.6rem;}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:0.5rem;}
+.form-group input,.form-group textarea{width:100%;padding:0.85rem 1rem;border:1.5px solid var(--border);border-radius:10px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--ink);outline:none;transition:border-color var(--transition),box-shadow var(--transition);}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(78,110,69,0.1);}
+.form-group textarea{height:130px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-success{background:#e8f2e4;border-radius:10px;padding:1.2rem 1.4rem;font-size:0.88rem;color:var(--sage);display:none;margin-top:1rem;border:1px solid var(--sage-pale);}
+
+/* PRAKTISCH */
+.praktisch-grid{display:grid;grid-template-columns:1fr 1fr;}
+.praktisch-main{padding:clamp(3rem,7vw,6rem) clamp(2rem,6vw,5rem);background:var(--white);}
+.praktisch-main h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;margin-top:0.6rem;margin-bottom:2.5rem;}
+.praktisch-sidebar{background:var(--cream);padding:clamp(3rem,7vw,6rem) clamp(2rem,5vw,4rem);border-left:1px solid var(--border);}
+.info-block{margin-bottom:2.5rem}
+.info-block h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:500;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border);}
+.info-block p{font-size:0.88rem;color:var(--ink-soft);line-height:1.8;margin-bottom:0.6rem}
+.info-block ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.info-block li{font-size:0.88rem;color:var(--ink-soft);display:flex;align-items:flex-start;gap:0.6rem;}
+.info-block li::before{content:'→';color:var(--sage);flex-shrink:0}
+.tariff-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:1.2rem;}
+.tariff-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--border);font-size:0.88rem;}
+.tariff-row:last-child{border-bottom:none}
+.tariff-row .price{font-weight:500;color:var(--sage);font-size:0.95rem}
+.tariff-note{font-size:0.78rem;color:var(--ink-soft);line-height:1.7;margin-top:0.8rem}
+.sidebar-cta{background:var(--sage);border-radius:var(--radius);padding:2rem;text-align:center;margin-top:2rem;}
+.sidebar-cta h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;color:white;margin-bottom:0.8rem;}
+.sidebar-cta p{font-size:0.83rem;color:rgba(255,255,255,0.8);margin-bottom:1.4rem;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--ink);padding:clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem) 2rem;}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:1.5rem;}
+.footer-brand .logo{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream);font-weight:500;display:block;margin-bottom:1rem;}
+.footer-brand p{font-size:0.82rem;color:rgba(247,243,238,0.5);line-height:1.8;max-width:300px}
+.footer-col h4{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.footer-col a,.footer-col p{font-size:0.82rem;color:rgba(247,243,238,0.55);text-decoration:none;display:block;line-height:2.2;transition:color var(--transition);}
+.footer-col a:hover{color:var(--cream)}
+.footer-bottom{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p,.footer-bottom a{font-size:0.75rem;color:rgba(247,243,238,0.3);text-decoration:none}
+.footer-bottom a:hover{color:rgba(247,243,238,0.6)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{height:55vw;min-height:280px}
+  .hero-overlay{background:linear-gradient(to bottom,var(--white) 0%,transparent 25%)}
+  .service-cards{grid-template-columns:1fr 1fr}
+  .split,.aanbod-item,.over-mij-layout,.contact-layout,.praktisch-grid{grid-template-columns:1fr}
+  .over-mij-image{position:relative;height:60vw;top:0}
+  .aanbod-item.reverse .aanbod-img,.aanbod-item.reverse .aanbod-text{order:unset}
+  .testimonials-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .praktisch-sidebar{border-left:none;border-top:1px solid var(--border)}
+}
+@media(max-width:600px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1.4rem;box-shadow:0 16px 32px rgba(30,30,26,0.08);}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .service-cards{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;text-align:center}
+  .hero-badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#" onclick="showPage('home')">Banninktherapie</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('aanbod')">Aanbod</a></li>
+    <li><a href="#" onclick="showPage('overmij')">Over mij</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    <li><a href="#" onclick="showPage('praktisch')">Praktisch</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta">Maak een afspraak</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Dalfsen &amp; Zwolle</div>
+      <h1 class="hero-heading">Relatietherapie<br>en <em>individuele</em><br>therapie</h1>
+      <p class="hero-sub">Een veilige plek om te werken aan verbinding, balans en persoonlijke groei — samen of alleen.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-sage" onclick="showPage('contact')">Maak een afspraak</a>
+        <button class="btn-ghost" onclick="showPage('aanbod')">Bekijk het aanbod ↓</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/foto-puur-inzicht-high.jpg?enable-io=true&enable=upscale&width=1200" alt="Ingrid Bannink">
+      <div class="hero-overlay"></div>
+      <div class="hero-badge">
+        <div class="hero-badge-icon">🏅</div>
+        <div class="hero-badge-text">
+          <strong>Geregistreerd therapeut</strong>
+          NVRG · LVPW · SKJ · AGB
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-aanbod">
+    <div class="home-aanbod-header">
+      <div>
+        <span class="section-label">Therapievormen</span>
+        <h2 class="section-title">Wat ik <em>aanbied</em></h2>
+      </div>
+      <a href="#" class="btn btn-outline" onclick="showPage('aanbod')">Alle diensten</a>
+    </div>
+    <div class="service-cards">
+      <div class="service-card" onclick="showPage('aanbod')">
+        <img class="service-card-img" src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/handen-high.jpg?enable-io=true&enable=upscale&crop=0.8333%3A1&width=800" alt="EFT Relatietherapie">
+        <div class="service-card-body">
+          <h3>EFT Relatietherapie</h3>
+          <p>Herstel en versterk emotionele verbindingen door inzicht in gevoelens, gedachten en gedrag van jezelf en jouw partner.</p>
+          <span class="service-card-link">Meer informatie →</span>
+        </div>
+      </div>
+      <div class="service-card" onclick="showPage('aanbod')">
+        <img class="service-card-img" src="https://primary.jwwb.nl/unsplash/FV-Jk0IAuhw.jpg?enable-io=true&enable=upscale&crop=0.8333%3A1&width=800" alt="Individuele therapie">
+        <div class="service-card-body">
+          <h3>Individuele systeemtherapie</h3>
+          <p>Persoonlijke groei en ontwikkeling. Inzicht in eigen gedachten, gevoelens en gedragingen, gebaseerd op EFT.</p>
+          <span class="service-card-link">Meer informatie →</span>
+        </div>
+      </div>
+      <div class="service-card" onclick="showPage('aanbod')">
+        <img class="service-card-img" src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/werkboek-houd-me-vast-high.jpg?enable-io=true&enable=upscale&crop=0.8333%3A1&width=800" alt="Houd me Vast training">
+        <div class="service-card-body">
+          <h3>Houd me Vast training</h3>
+          <p>Een training van 8 bijeenkomsten met handvaten en inzichten over jullie relatie — als stel of met meerdere stellen.</p>
+          <span class="service-card-link">Meer informatie →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="split-img">
+      <img src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/foto-puur-inzicht-high.jpg?enable-io=true&enable=upscale&width=900" alt="Ingrid Bannink">
+    </div>
+    <div class="split-content">
+      <span class="section-label">Over mij</span>
+      <h2 class="section-title">Ingrid <em>Bannink</em></h2>
+      <p>Banninktherapie is een praktijk in Dalfsen en Zwolle, opgericht door gediplomeerd systeemtherapeut en EFT therapeut Ingrid Bannink.</p>
+      <p>Mijn missie is om mensen te helpen bij het vinden van balans en geluk in hun leven door middel van professionele therapie en begeleiding.</p>
+      <a href="#" class="btn btn-sage" onclick="showPage('overmij')">Lees meer over mij</a>
+    </div>
+  </div>
+
+  <div class="faq-wrap">
+    <div class="faq-header">
+      <span class="section-label">Veelgestelde vragen</span>
+      <h2 class="section-title">Heeft u een <em>vraag?</em></h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Hoe lang duren de therapie sessies?<div class="faq-icon">+</div></button>
+        <div class="faq-answer">Therapie sessies duren doorgaans 60 minuten als je alleen bent. Als jullie met z'n tweeën zijn, duren de sessies doorgaans 75 tot 90 minuten.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Wat zijn de kosten van een sessie?<div class="faq-icon">+</div></button>
+        <div class="faq-answer">De kosten zijn € 129,– voor een individueel gesprek en € 165,– voor een relatiegesprek. Na 18 uur of in het weekend wordt het tarief met € 25,– verhoogd. Mochten de kosten een bezwaar zijn, neem dan contact op om hierover te overleggen.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Hoe kan ik een afspraak maken?<div class="faq-icon">+</div></button>
+        <div class="faq-answer">Je kunt een afspraak maken door telefonisch of via WhatsApp contact op te nemen met Ingrid: 06 18 31 30 83 of via banninkrelatietherapie@gmail.com</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">Wordt de therapie vergoed?<div class="faq-icon">+</div></button>
+        <div class="faq-answer">Als je aanvullend verzekerd bent, kan een gedeelte vergoed worden. Dit is omdat ik geregistreerd ben bij de LVPW. Check de voorwaarden van je eigen zorgverzekering. Dit geldt alleen voor individuele gesprekken.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials-wrap">
+    <div class="testimonials-inner">
+      <div class="testimonials-header">
+        <span class="section-label">Ervaringen</span>
+        <h2 class="section-title">Wat cliënten <em>zeggen</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>Dankzij de therapie bij Ingrid hebben wij als stel weer vertrouwen in onze relatie gekregen. Ze luistert oprecht en helpt je stap voor stap verder.</p>
+          <cite>— Cliënt relatietherapie</cite>
+        </div>
+        <div class="testimonial-card">
+          <p>Ik voelde me direct op mijn gemak. De sessies hebben mij geholpen om meer inzicht te krijgen in mezelf en mijn patronen. Een aanrader!</p>
+          <cite>— Cliënt individuele therapie</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <h2>Klaar om de eerste stap te zetten naar meer <em>verbinding en balans?</em></h2>
+    <a href="#" class="btn btn-white" onclick="showPage('contact')">Maak een afspraak →</a>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="logo">Banninktherapie</span><p>Een praktijk in Dalfsen en Zwolle, opgericht door gediplomeerd systeemtherapeut en EFT therapeut Ingrid Bannink. Mijn missie is om mensen te helpen bij het vinden van balans en geluk in hun leven.</p></div>
+      <div class="footer-col"><h4>Navigatie</h4><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('aanbod')">Aanbod</a><a href="#" onclick="showPage('overmij')">Over mij</a><a href="#" onclick="showPage('contact')">Contact</a><a href="#" onclick="showPage('praktisch')">Praktisch</a></div>
+      <div class="footer-col"><h4>Contact</h4><p>banninkrelatietherapie@gmail.com</p><p>06 18 31 30 83</p><p>Wilhelminastraat 3, 7721 CD Dalfsen</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Banninktherapie. Alle rechten voorbehouden.</p><a href="#">Privacybeleid</a></div>
+  </footer>
+</div>
+
+<!-- ═══ AANBOD ═══ -->
+<div class="page" id="page-aanbod">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Therapieaanbod</span>
+      <h1>Aanbod therapie<br><em style="font-style:italic;color:var(--sage)">in Dalfsen en Zwolle</em></h1>
+      <p>Welkom bij het therapieaanbod van Banninktherapie. Hier vindt u meer informatie over de verschillende therapieën. Voor de Houd me Vast Training verwijs ik jullie naar de link op de Home pagina.</p>
+    </div>
+  </div>
+  <div class="aanbod-list">
+    <div class="aanbod-item">
+      <div class="aanbod-img"><img src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/handen-high.jpg?enable-io=true&enable=upscale&width=800" alt="EFT relatietherapie"></div>
+      <div class="aanbod-text">
+        <span class="section-label">Relatietherapie</span>
+        <h2>EFT Relatietherapie</h2>
+        <p>Herstel en versterk emotionele verbindingen. Emotionally Focused Therapy (EFT) biedt diepgaande emotionele verandering in een romantische relatie door inzicht in gevoelens, gedachten en gedrag van jezelf en jouw partner.</p>
+        <p>EFT is een van de meest bewezen effectieve methoden voor relatietherapie, met uitstekende resultaten bij het herstellen van de emotionele band tussen partners.</p>
+        <a href="https://www.eft.nl/dalfsen/bannink,%20ingrid" target="_blank" class="btn btn-sage">Meer informatie</a>
+      </div>
+    </div>
+    <div class="aanbod-item reverse">
+      <div class="aanbod-img"><img src="https://primary.jwwb.nl/unsplash/FV-Jk0IAuhw.jpg?enable-io=true&enable=upscale&width=800" alt="Individuele therapie"></div>
+      <div class="aanbod-text">
+        <span class="section-label">Individuele therapie</span>
+        <h2>Individuele systeemtherapie</h2>
+        <p>Persoonlijke groei en ontwikkeling. Inzicht in eigen gedachten, gevoelens en gedragingen, gebaseerd op de EFT methodologie.</p>
+        <p>Systeemtherapie kijkt naar de persoon in relatie tot zijn of haar omgeving. We onderzoeken hoe relaties, patronen en context van invloed zijn op uw welzijn.</p>
+        <a href="#" class="btn btn-sage" onclick="showPage('contact')">Maak een afspraak</a>
+      </div>
+    </div>
+    <div class="aanbod-item">
+      <div class="aanbod-img"><img src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/werkboek-houd-me-vast-high.jpg?enable-io=true&enable=upscale&width=800" alt="Houd me Vast training"></div>
+      <div class="aanbod-text">
+        <span class="section-label">Training</span>
+        <h2>Houd me Vast training</h2>
+        <p>Een training van 8 bijeenkomsten waarin je handvaten en inzichten krijgt over je relatie. Deze kunnen jullie als stel volgen of met meerdere stellen tegelijk.</p>
+        <p>De training is gebaseerd op het bewezen Houd me Vast programma en geeft koppels concrete tools om de verbinding te versterken.</p>
+        <a href="https://www.eft.nl/houd-me-vast" target="_blank" class="btn btn-sage">Meer informatie</a>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <h2>Interesse? Neem vrijblijvend <em>contact op</em></h2>
+    <a href="#" class="btn btn-white" onclick="showPage('contact')">Contact opnemen →</a>
+  </div>
+  <footer><div class="footer-grid"><div class="footer-brand"><span class="logo">Banninktherapie</span><p>Een praktijk in Dalfsen en Zwolle, opgericht door gediplomeerd systeemtherapeut en EFT therapeut Ingrid Bannink.</p></div><div class="footer-col"><h4>Navigatie</h4><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('aanbod')">Aanbod</a><a href="#" onclick="showPage('overmij')">Over mij</a><a href="#" onclick="showPage('contact')">Contact</a><a href="#" onclick="showPage('praktisch')">Praktisch</a></div><div class="footer-col"><h4>Contact</h4><p>banninkrelatietherapie@gmail.com</p><p>06 18 31 30 83</p><p>Wilhelminastraat 3, 7721 CD Dalfsen</p></div></div><div class="footer-bottom"><p>© 2026 Banninktherapie. Alle rechten voorbehouden.</p><a href="#">Privacybeleid</a></div></footer>
+</div>
+
+<!-- ═══ OVER MIJ ═══ -->
+<div class="page" id="page-overmij">
+  <div class="over-mij-layout">
+    <div class="over-mij-image">
+      <img src="https://primary.jwwb.nl/public/j/f/r/temp-lnhdyffvztswxatgmznf/foto-puur-inzicht-high.jpg?enable-io=true&enable=upscale&width=1000" alt="Ingrid Bannink">
+    </div>
+    <div class="over-mij-text">
+      <span class="section-label">Wie ben ik</span>
+      <h1>Over <em style="font-style:italic;font-family:'Playfair Display',serif;color:var(--sage)">Ingrid Bannink</em></h1>
+      <p>Banninktherapie is ontstaan vanuit een passie voor het helpen van mensen op hun weg naar persoonlijke groei en het verbeteren van relaties.</p>
+      <p>Ik ben in 1994 begonnen als medisch maatschappelijk werker en heb mij in de loop van de jaren door diverse opleidingen geschoold tot systeemtherapeut en EFT-therapeut.</p>
+      <p>Ik heb mijn ervaring opgedaan bij diverse instellingen: een gespecialiseerd ziekenhuis, verschillende GGZ-instellingen, Jeugdzorg en een Sociaal Wijkteam van een grote gemeente. Juist door deze verschillende ervaringen heb ik in 2024 ervoor gekozen om als ZZP'er verder te gaan.</p>
+      <p>Want als ZZP'er kan ik mij volledig richten op wat ik het liefste doe: met mensen werken aan het verkrijgen van onderlinge verbinding. Zodat je je (weer) gezien voelt, gewaardeerd voelt en het gevoel krijgt dat je belangrijk bent, er toe doet voor elkaar.</p>
+      <p>In 1968 geboren in Tubbergen, opgegroeid in Dalfsen. Ik ben partner van Peter en samen ouders van 3 volwassen kinderen. In mijn vrije tijd hou ik van lezen, wandelen, kamperen, met de hond lopen en een mooi theater- of filmbezoek.</p>
+      <div class="credential-pills">
+        <span class="pill">NVRG 14785</span><span class="pill">LVPW 1325</span><span class="pill">SKJ 160014447</span><span class="pill">AGB 90118735</span><span class="pill">KvK 93902352</span>
+      </div>
+      <a href="#" class="btn btn-sage" onclick="showPage('contact')">Neem contact op</a>
+    </div>
+  </div>
+  <footer><div class="footer-grid"><div class="footer-brand"><span class="logo">Banninktherapie</span><p>Mijn missie is om mensen te helpen bij het vinden van balans en geluk in hun leven.</p></div><div class="footer-col"><h4>Navigatie</h4><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('aanbod')">Aanbod</a><a href="#" onclick="showPage('overmij')">Over mij</a><a href="#" onclick="showPage('contact')">Contact</a><a href="#" onclick="showPage('praktisch')">Praktisch</a></div><div class="footer-col"><h4>Contact</h4><p>banninkrelatietherapie@gmail.com</p><p>06 18 31 30 83</p><p>Wilhelminastraat 3, 7721 CD Dalfsen</p></div></div><div class="footer-bottom"><p>© 2026 Banninktherapie. Alle rechten voorbehouden.</p><a href="#">Privacybeleid</a></div></footer>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <div class="contact-layout">
+    <div class="contact-info-col">
+      <span class="section-label">Bereikbaarheid</span>
+      <h1>Contact</h1>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text"><strong>Adres</strong><span>Wilhelminastraat 3, 7721 CD Dalfsen</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text"><strong>Telefoon &amp; WhatsApp</strong><span>06 18 31 30 83</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text"><strong>E-mail</strong><span>banninkrelatietherapie@gmail.com</span></div>
+      </div>
+      <div class="divider"></div>
+      <p class="contact-note">Gesprekken kunnen ook plaatsvinden in Zwolle (praktijk Puur Inzicht). Daarnaast is het mogelijk dat de gesprekken bij jullie thuis plaatsvinden. Overleg hierover is altijd mogelijk.</p>
+      <div class="divider"></div>
+      <p class="contact-kvk">KvK 93902352 · BTW 104940918B01 · NVRG 14785 · LVPW 1325 · SKJ 160014447 · AGB 90118735</p>
+    </div>
+    <div class="contact-form-col">
+      <span class="section-label">Neem contact op</span>
+      <h2>Stuur een bericht</h2>
+      <form onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Naam</label><input type="text" placeholder="Uw naam" required></div>
+          <div class="form-group"><label>E-mailadres</label><input type="email" placeholder="uw@email.nl" required></div>
+        </div>
+        <div class="form-group"><label>Telefoonnummer</label><input type="tel" placeholder="06 – – – – – – – –"></div>
+        <div class="form-group"><label>Bericht</label><textarea placeholder="Vertel kort waar u mee geholpen wilt worden..."></textarea></div>
+        <button type="submit" class="btn btn-sage">Verstuur bericht →</button>
+      </form>
+      <div class="form-success" id="formSuccess">✓ Uw bericht is verzonden. Ik neem zo snel mogelijk contact met u op.</div>
+    </div>
+  </div>
+  <footer><div class="footer-grid"><div class="footer-brand"><span class="logo">Banninktherapie</span><p>Mijn missie is om mensen te helpen bij het vinden van balans en geluk in hun leven.</p></div><div class="footer-col"><h4>Navigatie</h4><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('aanbod')">Aanbod</a><a href="#" onclick="showPage('overmij')">Over mij</a><a href="#" onclick="showPage('contact')">Contact</a><a href="#" onclick="showPage('praktisch')">Praktisch</a></div><div class="footer-col"><h4>Contact</h4><p>banninkrelatietherapie@gmail.com</p><p>06 18 31 30 83</p><p>Wilhelminastraat 3, 7721 CD Dalfsen</p></div></div><div class="footer-bottom"><p>© 2026 Banninktherapie. Alle rechten voorbehouden.</p><a href="#">Privacybeleid</a></div></footer>
+</div>
+
+<!-- ═══ PRAKTISCH ═══ -->
+<div class="page" id="page-praktisch">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Praktische informatie</span>
+      <h1><em style="font-style:italic;color:var(--sage)">Praktisch</em></h1>
+      <p>Alle informatie over locatie, tarieven, vergoedingen en het maken van een afspraak.</p>
+    </div>
+  </div>
+  <div class="praktisch-grid">
+    <div class="praktisch-main">
+      <h1>Praktische informatie</h1>
+      <div class="info-block">
+        <h3>Locatie</h3>
+        <p><strong>Dalfsen:</strong> Wilhelminastraat 3, 7721 CD Dalfsen</p>
+        <p style="margin-top:0.5rem">Behalve in Dalfsen kunnen de gesprekken eventueel plaatsvinden in Zwolle (praktijk Puur Inzicht) of bij jullie thuis.</p>
+      </div>
+      <div class="info-block">
+        <h3>Duur van de sessies</h3>
+        <ul>
+          <li>Individuele gesprekken duren doorgaans 60 minuten</li>
+          <li>Gesprekken met meerdere personen duren 5 kwartier tot 1,5 uur</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Vergoeding</h3>
+        <p>Als je aanvullend verzekerd bent, kan een gedeelte vergoed worden. Dit is omdat ik geregistreerd ben bij de LVPW en psychotherapie onder de vergoeding van de zorgverzekering kan vallen.</p>
+        <p>Check hiervoor de voorwaarden van je eigen zorgverzekering. Deze vergoeding geldt alleen voor individuele gesprekken.</p>
+      </div>
+      <div class="info-block">
+        <h3>Afspraak maken</h3>
+        <ul>
+          <li>Telefoon / WhatsApp: 06 18 31 30 83</li>
+          <li>E-mail: banninkrelatietherapie@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="praktisch-sidebar">
+      <span class="section-label">Tarieven 2026</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:400;margin-bottom:1.2rem">Tarieven</h3>
+      <div class="tariff-card">
+        <div class="tariff-row"><span>Individueel gesprek (60 min)</span><span class="price">€ 129,–</span></div>
+        <div class="tariff-row"><span>Relatiegesprek (75–90 min)</span><span class="price">€ 165,–</span></div>
+        <div class="tariff-row"><span>Toeslag na 18u / weekend</span><span class="price">+ € 25,–</span></div>
+        <div class="tariff-row"><span>Houd me Vast training</span><span class="price">Op aanvraag</span></div>
+      </div>
+      <p class="tariff-note">Mochten de kosten een bezwaar zijn, neem dan contact op om hierover te overleggen.</p>
+      <div class="sidebar-cta">
+        <h3>Klaar voor een afspraak?</h3>
+        <p>Neem vrijblijvend contact op voor een kennismakingsgesprek.</p>
+        <a href="#" class="btn btn-white" onclick="showPage('contact')">Maak een afspraak →</a>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-grid"><div class="footer-brand"><span class="logo">Banninktherapie</span><p>Mijn missie is om mensen te helpen bij het vinden van balans en geluk in hun leven.</p></div><div class="footer-col"><h4>Navigatie</h4><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('aanbod')">Aanbod</a><a href="#" onclick="showPage('overmij')">Over mij</a><a href="#" onclick="showPage('contact')">Contact</a><a href="#" onclick="showPage('praktisch')">Praktisch</a></div><div class="footer-col"><h4>Contact</h4><p>banninkrelatietherapie@gmail.com</p><p>06 18 31 30 83</p><p>Wilhelminastraat 3, 7721 CD Dalfsen</p><p style="margin-top:0.4rem;font-size:0.72rem;opacity:0.5">KvK 93902352 | NVRG 14785 | LVPW 1325 | SKJ 160014447 | AGB 90118735</p></div></div><div class="footer-bottom"><p>© 2026 Banninktherapie. Alle rechten voorbehouden.</p><a href="#">Privacybeleid</a></div></footer>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  document.getElementById('navLinks').classList.remove('open');
+  return false;
+}
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function toggleFaq(btn){
+  const isOpen=btn.classList.contains('open');
+  document.querySelectorAll('.faq-btn').forEach(b=>{
+    b.classList.remove('open');
+    b.querySelector('.faq-icon').textContent='+';
+    b.nextElementSibling.classList.remove('open');
+  });
+  if(!isOpen){
+    btn.classList.add('open');
+    btn.querySelector('.faq-icon').textContent='×';
+    btn.nextElementSibling.classList.add('open');
+  }
+}
+function handleForm(e){
+  e.preventDefault();
+  document.getElementById('formSuccess').style.display='block';
+  e.target.reset();
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>20);
+});
+</script>
+</body>
+</html>
